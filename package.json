@@ -1,7 +1,7 @@
 {
   "name": "playwright-e2e-test-suite",
   "version": "1.0.0",
-  "description": "Playwright + TypeScript test automation: E2E, cross-browser, mobile, BDD (Gherkin) and REST API tests, run in GitHub Actions",
+  "description": "Playwright + TypeScript test automation: E2E, cross-browser, mobile, BDD (Gherkin) and REST API and WCAG accessibility tests, run in GitHub Actions",
   "private": true,
   "scripts": {
     "test": "bddgen && playwright test",
@@ -10,9 +10,11 @@
     "test:bdd": "bddgen && playwright test --project=bdd",
     "test:api": "playwright test --project=api",
     "report": "playwright show-report",
-    "typecheck": "bddgen && tsc --noEmit"
+    "typecheck": "bddgen && tsc --noEmit",
+    "test:a11y": "playwright test --project=accessibility"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "playwright-bdd": "^9.2.1",

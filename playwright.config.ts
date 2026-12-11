@@ -37,6 +37,9 @@ export default defineConfig({
     // ---- BDD scenarios written in Gherkin ----
     { name: 'bdd', testDir: bddTestDir, use: { ...devices['Desktop Chrome'], baseURL: WEB_URL } },
 
+    // ---- Accessibility: WCAG 2.1 AA scans with axe-core (one browser is enough) ----
+    { name: 'accessibility', testDir: './tests/a11y', use: { ...devices['Desktop Chrome'], baseURL: WEB_URL } },
+
     // ---- REST API tests (no browser) ----
     { name: 'api', testDir: './tests/api', use: { baseURL: API_URL } },
   ],
